@@ -1,8 +1,5 @@
 # TOM-Pruning: Target-aware Output Manifold for LLM Pruning
 
-Junchen Hao, Weikang Meng, Yingjian Li and Zheng Zhang  
-NeurIPS 2026
-
 ## Abstract
 
 Post-training pruning compresses pretrained large language models (LLMs) by removing redundant weights without full retraining. However, existing pruning criteria mainly rely on parameter statistics or generic reconstruction errors, with limited characterization of the local geometry of pruning-induced output perturbations. In this paper, we rethink LLM pruning from a local manifold perspective and reveal that representative methods (e.g., SparseGPT and Wanda) implicitly assume an isotropic Euclidean output metric, which treats equally sized perturbations uniformly across directions and thus overlooks target-dependent sensitivity. To overcome this structural limitation, we propose Target-Aware Output Manifold Pruning (TOM-Pruning), which equips the output perturbation space with a target-aware local Riemannian metric, assigning direction-dependent geometric costs based on the perturbation's alignment with the target response. By mathematically pulling this metric back to the parameter space, we derive a basic pruning sensitivity score that inherently captures a cosine-based input-output channel affinity. To resolve the limited discriminability of this raw affinity in high-dimensional spaces, we further introduce a Competitive-Hubness Channel Affinity Mechanism to reconstruct a highly distinguishable final pruning criterion. Extensive experiments across multiple LLM families and model scales demonstrate that our manifold-driven approach generally outperforms existing no-weight-update pruning baselines under various sparsity levels and pruning patterns.
